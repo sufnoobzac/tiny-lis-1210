@@ -1,27 +1,9 @@
+from bisect import bisect_left as b
 import os
-from bisect import bisect_left
-
-inp = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
-out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-name = next(f for f in os.listdir(inp) if f.endswith(".in"))
-tid = name[:-3]
-
-with open(f"{inp}/{name}") as f:
-    lines = f.read().splitlines()
-
-i = 1
-answers = []
-while i < len(lines):
-    nums = list(map(int, lines[i + 1].split()))
-    tails = []
-    for x in nums:
-        j = bisect_left(tails, x)
-        if j == len(tails):
-            tails.append(x)
-        else:
-            tails[j] = x
-    answers.append(str(len(tails)))
-    i += 2
-
-with open(f"{out}/{tid}.out", "w") as f:
-    f.write("\n".join(answers))
+i,d=os.environ.get('MAKEFUN_INPUT_DIR','/input'),os.environ.get('MAKEFUN_OUTPUT_DIR','/output')
+n=os.listdir(i)[0];t=open(i+'/'+n).read().split();a=[];p=1
+while p<len(t):
+ r=[]
+ for x in map(int,t[p+1:p+1+int(t[p])]):j=b(r,x);r[j:j+1]=[x]
+ p+=int(t[p])+1;a+=str(len(r)),
+open(d+'/'+n[:-3]+'.out','w').write('\n'.join(a))
